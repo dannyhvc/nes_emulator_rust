@@ -12,6 +12,7 @@ pub mod addressing_modes;
 pub mod default;
 pub mod display;
 pub mod opcodes;
+#[cfg(test)] mod opcodes_tests;
 
 /// # Mos 6502AD
 /// ## Fields
