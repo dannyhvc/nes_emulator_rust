@@ -113,8 +113,8 @@ impl BUS {
     pub fn read(&self, addr: u16, _b_read_only: bool) -> u8 {
         #[cfg(feature = "debug")]
         {
-            unsafe {
-                ADDRESS_HIT_COUNT
+            if let Ok(mut hits) = ADDRESS_HIT_COUNT.lock() {
+                hits
                     .entry(addr)
                     .or_insert_with(Vec::new)
                     .push(RamAccessType::Read);
@@ -145,8 +145,8 @@ impl BUS {
 
         #[cfg(feature = "debug")]
         {
-            unsafe {
-                ADDRESS_HIT_COUNT
+            if let Ok(mut hits) = ADDRESS_HIT_COUNT.lock() {
+                hits
                     .entry(addr)
                     .or_insert_with(Vec::new)
                     .push(RamAccessType::Write);
